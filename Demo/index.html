@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Bài tập HTML DOM: To-Do List Hoàn Chỉnh</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 480px;
+            margin: 50px auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+        }
+        h2 {
+            color: #333;
+            text-align: center;
+        }
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        input {
+            flex: 1;
+            padding: 8px;
+            font-size: 14px;
+        }
+        .btn-add {
+            padding: 8px 15px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .btn-add:hover {
+            background-color: #218838;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            background-color: #fff;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 5px;
+            border-radius: 4px;
+            color: #555;
+        }
+        .action-btns {
+            display: flex;
+            gap: 5px;
+        }
+        .btn-edit {
+            background-color: #ffc107;
+            color: #212529;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .btn-edit:hover {
+            background-color: #e0a800;
+        }
+        .btn-delete {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        .btn-delete:hover {
+            background-color: #c82333;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Danh Sách Sinh Viên</h2>
+
+    <div class="input-group">
+        <input type="text" id="oNhapLieu" placeholder="Mời nhập tên của sinh viên mới...">
+        <button class="btn-add" onclick="themHoTen()">Thêm</button>
+    </div>
+
+    <ul id="danhSachSinhVien"></ul>
+
+    <script>
+        function themHoTen() {
+            const oInput = document.getElementById("oNhapLieu");
+            const ulDanhSach = document.getElementById("danhSachSinhVien");
+            const noiDung = oInput.value;
+
+            if (noiDung.trim() === "") {
+                alert("Vui lòng nhập thêm họ và tên của sinh viên !");
+                return;
+            }
+
+            const theLiMoi = document.createElement("li");
+            
+            const theSpanText = document.createElement("span");
+            theSpanText.innerHTML = noiDung;
+            theLiMoi.appendChild(theSpanText);
+
+            const vungNutBam = document.createElement("div");
+            vungNutBam.className = "action-btns";
+
+            const nutSua = document.createElement("button");
+            nutSua.innerHTML = "Chỉnh Sửa";
+            nutSua.className = "btn-edit";
+            nutSua.onclick = function() {
+                const noiDungMoi = prompt("Chỉnh sửa họ tên:", theSpanText.innerHTML);
+                if (noiDungMoi !== null && noiDungMoi.trim() !== "") {
+                    theSpanText.innerHTML = noiDungMoi;
+                }
+            };
+
+            const nutXoa = document.createElement("button");
+            nutXoa.innerHTML = "Xóa";
+            nutXoa.className = "btn-delete";
+            nutXoa.onclick = function() {
+                theLiMoi.remove();
+            };
+
+            vungNutBam.appendChild(nutSua);
+            vungNutBam.appendChild(nutXoa);
+            
+            theLiMoi.appendChild(vungNutBam);
+            ulDanhSach.appendChild(theLiMoi);
+
+            oInput.value = "";
+        }
+    </script>
+
+</body>
+</html>

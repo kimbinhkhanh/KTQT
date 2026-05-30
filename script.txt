@@ -1,0 +1,58 @@
+Presentation Script: HTML DOM
+Slide 1: HTML DOM
+Today, I will present about HTML DOM.
+HTML DOM is the object model of a webpage that allows JavaScript to access and change HTML content.
+Slide 2: What is DOM?
+“DOM stands for Document Object Model.
+It represents a webpage as a tree structure.
+Each HTML tag such as div, p, and h1 is considered an object.”
+Slide 3: DOM Structure
+“In the DOM, elements have parent and child relationships.
+The document element is the root of the webpage.
+Inside it are html, head, and body elements.
+This structure helps JavaScript manage webpages more easily.”
+Slide 4: Accessing Elements
+“To work with HTML, JavaScript must first find elements.
+Some common methods are:
+•	getElementById()
+•	getElementsByTagName()
+•	querySelector()
+These methods help select the correct HTML elements.”
+Slide 5: Changing Content
+“The DOM allows us to change webpage content.
+For example:
+•	innerHTML is used to change text
+•	value is used to change input data
+This makes websites more flexible and dynamic.
+Slide 6: Changing CSS
+“The DOM can also change the appearance of a webpage.
+Using the style property, we can:
+•	change text color
+•	change font size
+•	change background color
+This helps make websites more attractive.”
+Slide 7: Event Handling
+“HTML DOM can respond to user actions.
+Some common events are:
+•	mouse click
+•	mouse over
+•	keyboard press
+When an event happens, JavaScript performs a specific action.”
+Slide 8: Adding and Removing Elements
+“The DOM allows us to create or remove HTML elements.
+For example:
+•	createElement() creates a new element
+•	appendChild() adds an element
+•	remove() deletes an element
+This allows webpage content to change dynamically.”
+Slide 9: Applications of HTML DOM
+“HTML DOM is widely used in web programming such as:
+•	creating interactive websites
+•	validating forms
+•	creating animations
+•	updating content without reloading the page.”
+Slide 10: To-Do List
+Goal: Apply HTML DOM to build a real-time interactive application.
+Create: Get data via .value, then automatically create and insert tags using createElement() and appendChild().
+Update: Use prompt() to get new content and update the UI with .innerHTML.
+Delete: Call the remove() method to completely eliminate the element from the DOM tree.
